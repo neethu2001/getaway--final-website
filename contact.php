@@ -41,11 +41,16 @@ $body = "A new enquiry was submitted through the Getaway Beach Resort website.\n
     . "Preferred date: {$date}\n"
     . "Message: {$message}\n";
 
-$headers = "From: Getaway Beach Resort Website <noreply@getawaybeachresort.com>\r\n"
+$headers = "From: Getaway Beach Resort <noreply@getawaybeachresort.com>\r\n"
     . "Reply-To: {$email}\r\n"
+    . "MIME-Version: 1.0\r\n"
+    . "Content-Type: text/plain; charset=UTF-8\r\n"
     . "X-Mailer: PHP/" . PHP_VERSION;
 
-if (mail($recipient, $subject, $body, $headers)) {
+// Use a valid domain mailbox as the SMTP envelope sender for cPanel/BigRock.
+$envelopeSender = '-f noreply@getawaybeachresort.com';
+
+if (mail($recipient, $subject, $body, $headers, $envelopeSender)) {
     echo json_encode([
         'success' => true,
         'message' => 'Thank you for your enquiry. Our team will contact you shortly.'
